@@ -1,0 +1,12 @@
+{
+  "name": "ai-systems-skills",
+  "description": "An installable toolkit for measuring, operating, and improving AI systems.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ayub"
+  },
+  "homepage": "https://iayub.com/ai-skills",
+  "repository": "https://github.com/ayaqen/ai-systems-skills",
+  "license": "MIT",
+  "skills": "./skills"
+}

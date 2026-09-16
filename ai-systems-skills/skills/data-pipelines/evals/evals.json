@@ -1,0 +1,8 @@
+{
+  "skill": "data-pipelines",
+  "checks": [
+    "every source has owner, cadence, and validation rules",
+    "datasets used for evals are snapshot-stable",
+    "lineage and rollback are documented"
+  ]
+}

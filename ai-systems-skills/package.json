@@ -1,0 +1,14 @@
+{
+  "name": "ai-systems-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI systems skills for agentic developers: evals, orchestration, routing, RAG, observability, deployment, and workflow automation.",
+  "license": "MIT",
+  "scripts": {
+    "validate": "bash validate-skills.sh",
+    "index": "node tools/skill-index.mjs",
+    "index:check": "node tools/skill-index.mjs --check",
+    "check": "npm run validate && npm run index",
+    "test": "npm run validate && npm run index:check"
+  }
+}

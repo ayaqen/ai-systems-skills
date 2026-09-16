@@ -1,0 +1,8 @@
+{
+  "skill": "model-routing",
+  "checks": [
+    "routing table maps task risk to model choice",
+    "fallback policy avoids unbounded retry loops",
+    "route decisions are observable and comparable"
+  ]
+}

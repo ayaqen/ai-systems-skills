@@ -1,0 +1,8 @@
+{
+  "skill": "llm-evaluation",
+  "checks": [
+    "rubric separates correctness, grounding, format, safety, latency, and cost",
+    "dataset includes edge cases and adversarial cases",
+    "release gate defines what blocks shipping"
+  ]
+}

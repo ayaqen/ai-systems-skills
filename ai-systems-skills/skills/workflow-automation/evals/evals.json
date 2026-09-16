@@ -1,0 +1,8 @@
+{
+  "skill": "workflow-automation",
+  "checks": [
+    "workflow map separates deterministic and judgment steps",
+    "human review rules cover ambiguous or high-risk decisions",
+    "prototype scope is small enough to ship and measure"
+  ]
+}

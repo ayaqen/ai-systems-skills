@@ -1,0 +1,8 @@
+{
+  "skill": "agent-orchestration",
+  "checks": [
+    "each agent role has explicit authority and forbidden actions",
+    "state machine includes retry and human review paths",
+    "handoff contract includes schema, constraints, and budget"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "skill": "ai-observability",
+  "checks": [
+    "trace schema includes model, prompt version, cost, latency, and route reason",
+    "failure taxonomy is fixed enough for reporting",
+    "sensitive raw inputs are not logged by default"
+  ]
+}

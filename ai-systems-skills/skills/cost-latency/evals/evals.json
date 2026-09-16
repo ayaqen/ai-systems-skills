@@ -1,0 +1,8 @@
+{
+  "skill": "cost-latency",
+  "checks": [
+    "plan measures p50, p95, cost per workflow, and cost per user action",
+    "quality guardrails are defined before optimization",
+    "before/after comparison includes eval results"
+  ]
+}

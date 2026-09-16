@@ -1,0 +1,8 @@
+{
+  "skill": "rag-systems",
+  "checks": [
+    "retrieval and generation are evaluated separately",
+    "metadata includes source, timestamp, permission, and authority",
+    "grounding rules prevent unsupported claims"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "iayub",
+  "owner": {
+    "name": "Ayub",
+    "url": "https://iayub.com"
+  },
+  "metadata": {
+    "description": "Reviewed AI systems tools published by iAyub.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-systems-skills",
+      "source": "./ai-systems-skills",
+      "description": "An installable toolkit for measuring, operating, and improving AI systems.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ayub",
+        "url": "https://iayub.com"
+      },
+      "homepage": "https://iayub.com/ai-skills",
+      "repository": "https://github.com/ayaqen/ai-systems-skills",
+      "license": "MIT",
+      "keywords": ["ai", "agents", "evaluation", "rag", "observability", "deployment", "skills"],
+      "category": "development"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "skill": "deployment-hardening",
+  "checks": [
+    "release gates include eval, tests, secrets, budget, latency, and rollback",
+    "timeouts and retry budgets are explicit",
+    "fail-open and fail-closed decisions are documented"
+  ]
+}

@@ -1,0 +1,21 @@
+SQuAD 2.0 sample attribution
+
+This lab includes 32 unmodified question-answer records extracted from the
+SQuAD 2.0 development dataset by Pranav Rajpurkar, Robin Jia, and Percy Liang.
+
+Dataset homepage: https://rajpurkar.github.io/SQuAD-explorer/
+Upstream file: https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
+License: Creative Commons Attribution-ShareAlike 4.0 International
+License URL: https://creativecommons.org/licenses/by-sa/4.0/
+Upstream SHA-256: 80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8
+
+Selection procedure
+
+In upstream article order, take the first answerable question from each of
+the first 16 eligible articles. Then take the first unanswerable question from
+each of the first 16 eligible articles not already used. Interleave those two
+groups by selection index. This is a deterministic sample and is not described
+as representative.
+
+Reproduce after downloading the upstream file:
+node labs/scripts/extract-squad-sample.mjs /tmp/squad-dev-v2.0.json labs/data/squad-sample.json

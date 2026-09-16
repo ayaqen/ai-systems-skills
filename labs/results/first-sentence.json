@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "First-sentence extraction baseline",
+    "description": "Deterministically returns the first punctuation-terminated sentence of each context, or the full trimmed context when no sentence terminator exists. This does not call or measure a language model."
+  },
+  "dataset": {
+    "name": "SQuAD 2.0 deterministic 32-item evaluation sample",
+    "upstreamUrl": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json",
+    "upstreamSha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "selection": "In upstream article order, take the first answerable question from each of the first 16 eligible articles; then take the first unanswerable question from each of the first 16 eligible articles not already used. Interleave the two groups by selection index."
+  },
+  "aggregate": {
+    "count": 32,
+    "exactMatch": 0,
+    "f1": 0.12395320498216202,
+    "answerable": {
+      "count": 16,
+      "exactMatch": 0,
+      "f1": 0.24790640996432403
+    },
+    "unanswerable": {
+      "count": 16,
+      "exactMatch": 0,
+      "f1": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "56ddde6b9a695914005b9628",
+      "question": "In what country is Normandy located?",
+      "isImpossible": false,
+      "prediction": "The Normans (Norman: Nourmands; French: Normands; Latin: Normanni) were the people who in the 10th and 11th centuries gave their name to Normandy, a region in France.",
+      "acceptedAnswers": [
+        "France",
+        "France",
+        "France",
+        "France"
+      ],
+      "exactMatch": 0,
+      "f1": 0.08333333333333333
+    },
+    {
+      "id": "5a6cb5c14eec6b001a80a624",
+      "question": "What did pharma not sell?",
+      "isImpossible": true,
+      "prediction": "The word pharmacy is derived from its root word pharma which was a term used since the 15th–17th centuries.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "56e16182e3433e1400422e28",
+      "question": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+      "isImpossible": false,
+      "prediction": "Computational complexity theory is a branch of the theory of computation in theoretical computer science that focuses on classifying computational problems according to their inherent difficulty, and relating those classes to each other.",
+      "acceptedAnswers": [
+        "Computational complexity theory",
+        "Computational complexity theory",
+        "Computational complexity theory"
+      ],
+      "exactMatch": 0,
+      "f1": 0.17647058823529413
+    },
+    {
+      "id": "5a66413dc2b11c001a425ec7",
+      "question": "What is the definition of Germany adopting a Communist government?",
+      "isImpossible": true,
+      "prediction": "One of its earliest massive implementations was brought about by Egyptians against the British occupation in the 1919 Revolution.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5705e26d75f01819005e76d4",
+      "question": "What is Southern California often abbreviated as?",
+      "isImpossible": false,
+      "prediction": "Southern California, often abbreviated SoCal, is a geographic and cultural region that generally comprises California's southernmost 10 counties.",
+      "acceptedAnswers": [
+        "SoCal",
+        "SoCal",
+        "SoCal"
+      ],
+      "exactMatch": 0,
+      "f1": 0.1111111111111111
+    },
+    {
+      "id": "5a234eef82b03a001a4aa76a",
+      "question": "What involves limited production with a designated purchase? ",
+      "isImpossible": true,
+      "prediction": "Construction is the process of constructing a building or infrastructure.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "57092322efce8f15003a7db0",
+      "question": "What company was formed by the merger of Sky Television and British Satellite Broadcasting?",
+      "isImpossible": false,
+      "prediction": "Formed in November 1990 by the equal merger of Sky Television and British Satellite Broadcasting, BSkyB became the UK's largest digital subscription television company.",
+      "acceptedAnswers": [
+        "BSkyB",
+        "BSkyB",
+        "BSkyB"
+      ],
+      "exactMatch": 0,
+      "f1": 0.08695652173913045
+    },
+    {
+      "id": "5a6787d4f038b7001ab0c27a",
+      "question": "What is another name for a public school?",
+      "isImpossible": true,
+      "prediction": "Private schools, also known as independent schools, non-governmental, or nonstate schools, are not administered by local, state or national governments; thus, they retain the right to select their students and are funded in whole or in part by charging their students tuition, rather than relying on mandatory taxation through public (government) funding; at some private schools students may be able to get a scholarship, which makes the cost cheaper, depending on a talent the student may have (e.g.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "570d2417fed7b91900d45c3d",
+      "question": "What kind of economy does Victoria have?",
+      "isImpossible": false,
+      "prediction": "The economy of Victoria is highly diversified: service sectors including financial and property services, health, education, wholesale, retail, hospitality and manufacturing constitute the majority of employment.",
+      "acceptedAnswers": [
+        "diversified",
+        "highly diversified",
+        "highly diversified"
+      ],
+      "exactMatch": 0,
+      "f1": 0.15384615384615385
+    },
+    {
+      "id": "5a81ee4b31013a001a334f9d",
+      "question": "What distinction does Radcliffe College have among universities?",
+      "isImpossible": true,
+      "prediction": "Established originally by the Massachusetts legislature and soon thereafter named for John Harvard (its first benefactor), Harvard is the United States' oldest institution of higher learning, and the Harvard Corporation (formally, the President and Fellows of Harvard College) is its first chartered corporation.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "57105da9a58dae1900cd699e",
+      "question": "Where was France's Huguenot population largely centered?",
+      "isImpossible": false,
+      "prediction": "Huguenot numbers peaked near an estimated two million by 1562, concentrated mainly in the southern and central parts of France, about one-eighth the number of French Catholics.",
+      "acceptedAnswers": [
+        "the southern and central parts of France",
+        "southern and central parts of France,",
+        "about one-eighth"
+      ],
+      "exactMatch": 0,
+      "f1": 0.4
+    },
+    {
+      "id": "5a1c539bb4fb5d00187145fa",
+      "question": "Which Florida city has a smallest population?",
+      "isImpossible": true,
+      "prediction": "Jacksonville is the largest city by population in the U.S.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "57112686b654c5140001fbd3",
+      "question": "Along with geothermal and nuclear, what is a notable non-combustion heat source?",
+      "isImpossible": false,
+      "prediction": "Steam engines are external combustion engines, where the working fluid is separate from the combustion products.",
+      "acceptedAnswers": [
+        "solar",
+        "solar power",
+        "solar power, nuclear power or geothermal energy",
+        "solar"
+      ],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5ad242e5d7d075001a4289a4",
+      "question": "What percentage of global assets does the richest 10% of people have?",
+      "isImpossible": true,
+      "prediction": "A study by the World Institute for Development Economics Research at United Nations University reports that the richest 1% of adults alone owned 40% of global assets in the year 2000.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "571a484210f8ca1400304fbd",
+      "question": "The atomic number of the periodic table for oxygen?",
+      "isImpossible": false,
+      "prediction": "Oxygen is a chemical element with symbol O and atomic number 8.",
+      "acceptedAnswers": [
+        "8",
+        "8",
+        "8",
+        "8",
+        "8"
+      ],
+      "exactMatch": 0,
+      "f1": 0.16666666666666669
+    },
+    {
+      "id": "5acf774877cf76001a684e96",
+      "question": "The city of Pritzker is home to which University?",
+      "isImpossible": true,
+      "prediction": "The University of Chicago (UChicago, Chicago, or U of C) is a private research university in Chicago.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5725b33f6a3fe71400b8952d",
+      "question": "When did the 1973 oil crisis begin?",
+      "isImpossible": false,
+      "prediction": "The 1973 oil crisis began in October 1973 when the members of the Organization of Arab Petroleum Exporting Countries (OAPEC, consisting of the Arab members of OPEC plus Egypt and Syria) proclaimed an oil embargo.",
+      "acceptedAnswers": [
+        "October 1973",
+        "October 1973",
+        "October 1973",
+        "October",
+        "1973"
+      ],
+      "exactMatch": 0,
+      "f1": 0.125
+    },
+    {
+      "id": "5ad3ffb3604f3c001a3ffc93",
+      "question": "What is the Japanese name for the Yuan dynasty?",
+      "isImpossible": true,
+      "prediction": "The Yuan dynasty (Chinese: 元朝; pinyin: Yuán Cháo), officially the Great Yuan (Chinese: 大元; pinyin: Dà Yuán; Mongolian: Yehe Yuan Ulus[a]), was the empire or ruling dynasty of China established by Kublai Khan, leader of the Mongolian Borjigin clan.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5725b7f389a1e219009abd5d",
+      "question": "What is European Union Law?",
+      "isImpossible": false,
+      "prediction": "European Union law is a body of treaties and legislation, such as Regulations and Directives, which have direct effect or indirect effect on the laws of European Union member states.",
+      "acceptedAnswers": [
+        "a body of treaties and legislation",
+        "a body of treaties and legislation, such as Regulations and Directives, which have direct effect or indirect effect on the laws of European Union member states",
+        "a body of treaties and legislation, such as Regulations and Directives",
+        "a body of treaties and legislation, such as Regulations and Directives"
+      ],
+      "exactMatch": 0,
+      "f1": 0.923076923076923
+    },
+    {
+      "id": "5ad49c34ba00c4001a268d9a",
+      "question": "What is the system of many biological structures and processes that protect an organism from cold?",
+      "isImpossible": true,
+      "prediction": "The immune system is a system of many biological structures and processes within an organism that protects against disease.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5725b81b271a42140099d097",
+      "question": "Which name is also used to describe the Amazon rainforest in English?",
+      "isImpossible": false,
+      "prediction": "The Amazon rainforest (Portuguese: Floresta Amazônica or Amazônia; Spanish: Selva Amazónica, Amazonía or usually Amazonia; French: Forêt amazonienne; Dutch: Amazoneregenwoud), also known in English as Amazonia or the Amazon Jungle, is a moist broadleaf forest that covers most of the Amazon basin of South America.",
+      "acceptedAnswers": [
+        "also known in English as Amazonia or the Amazon Jungle,",
+        "Amazonia or the Amazon Jungle",
+        "Amazonia"
+      ],
+      "exactMatch": 0,
+      "f1": 0.36
+    },
+    {
+      "id": "5a3e2a95378766001a0024af",
+      "question": "What is the intergovernmental body under the control of the United States?",
+      "isImpossible": true,
+      "prediction": "The Intergovernmental Panel on Climate Change (IPCC) is a scientific intergovernmental body under the auspices of the United Nations, set up at the request of member governments.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5725c0f289a1e219009abdf2",
+      "question": "What is a ctenophora?",
+      "isImpossible": false,
+      "prediction": "Ctenophora (/tᵻˈnɒfərə/; singular ctenophore, /ˈtɛnəfɔːr/ or /ˈtiːnəfɔːr/; from the Greek κτείς kteis 'comb' and φέρω pherō 'carry'; commonly known as comb jellies) is a phylum of animals that live in marine waters worldwide.",
+      "acceptedAnswers": [
+        "phylum of animals that live in marine waters",
+        "a phylum of animals",
+        "comb jellies"
+      ],
+      "exactMatch": 0,
+      "f1": 0.41025641025641024
+    },
+    {
+      "id": "5a89117e19b91f001a626f2d",
+      "question": "What is the only divisor besides 1 that a product can have?",
+      "isImpossible": true,
+      "prediction": "A prime number (or a prime) is a natural number greater than 1 that has no positive divisors other than 1 and itself.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5725ce4d38643c19005acd4d",
+      "question": "Which city is the fifth-largest city in California?",
+      "isImpossible": false,
+      "prediction": "Fresno (/ˈfrɛznoʊ/ FREZ-noh), the county seat of Fresno County, is a city in the U.S.",
+      "acceptedAnswers": [
+        "Fresno",
+        "Fresno",
+        "Fresno"
+      ],
+      "exactMatch": 0,
+      "f1": 0.15384615384615385
+    },
+    {
+      "id": "5ad25e17d7d075001a428f12",
+      "question": "What is the smallest nation that the Rhine runs through?",
+      "isImpossible": true,
+      "prediction": "The Rhine (Romansh: Rein, German: Rhein, French: le Rhin, Dutch: Rijn) is a European river that begins in the Swiss canton of Graubünden in the southeastern Swiss Alps, forms part of the Swiss-Austrian, Swiss-Liechtenstein border, Swiss-German and then the Franco-German border, then flows through the Rhineland and eventually empties into the North Sea in the Netherlands.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "5725d34089a1e219009abf50",
+      "question": "What did Paul Baran develop ",
+      "isImpossible": false,
+      "prediction": "Starting in the late 1950s, American computer scientist Paul Baran developed the concept Distributed Adaptive Message Block Switching with the goal to provide a fault-tolerant, efficient routing method for telecommunication messages as part of a research program at the RAND Corporation, funded by the US Department of Defense.",
+      "acceptedAnswers": [
+        "Paul Baran developed the concept Distributed Adaptive Message Block Switching",
+        "the concept Distributed Adaptive Message Block Switching",
+        "Distributed Adaptive Message Block Switching"
+      ],
+      "exactMatch": 0,
+      "f1": 0.36
+    },
+    {
+      "id": "5ad0213377cf76001a686b0c",
+      "question": "What act convened the old parliament of Scotland?",
+      "isImpossible": true,
+      "prediction": "Following a referendum in 1997, in which the Scottish electorate voted for devolution, the current Parliament was convened by the Scotland Act 1998, which sets out its powers as a devolved legislature.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "57264684708984140094c123",
+      "question": "Where did the black death originate?",
+      "isImpossible": false,
+      "prediction": "The Black Death is thought to have originated in the arid plains of Central Asia, where it then travelled along the Silk Road, reaching Crimea by 1343.",
+      "acceptedAnswers": [
+        "the arid plains of Central Asia",
+        "Central Asia",
+        "Central Asia"
+      ],
+      "exactMatch": 0,
+      "f1": 0.3448275862068966
+    },
+    {
+      "id": "5acfe40a77cf76001a686390",
+      "question": "What is a non-Islamic revival movement?",
+      "isImpossible": true,
+      "prediction": "Islamism, also known as Political Islam (Arabic: إسلام سياسي‎ islām siyāsī), is an Islamic revival movement often characterized by moral conservatism, literalism, and the attempt \"to implement Islamic values in all spheres of life.\" Islamism favors the reordering of government and society in accordance with the Shari'a.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    },
+    {
+      "id": "572657d9dd62a815002e8230",
+      "question": "An igneous rock is a rock that crystallizes from what?",
+      "isImpossible": false,
+      "prediction": "There are three major types of rock: igneous, sedimentary, and metamorphic.",
+      "acceptedAnswers": [
+        "melt (magma and/or lava)",
+        "melt",
+        "rock crystallizes from melt (magma and/or lava)",
+        "melt (magma and/or lava)"
+      ],
+      "exactMatch": 0,
+      "f1": 0.1111111111111111
+    },
+    {
+      "id": "5acff36377cf76001a6865ee",
+      "question": "The word imperialism has it's origins in which modern language?",
+      "isImpossible": true,
+      "prediction": "Imperialism is a type of advocacy of empire.",
+      "acceptedAnswers": [],
+      "exactMatch": 0,
+      "f1": 0
+    }
+  ]
+}

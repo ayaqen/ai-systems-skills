@@ -1,0 +1,54 @@
+{
+  "skills": [
+    {
+      "name": "agent-orchestration",
+      "version": "0.1.0",
+      "description": "Use when designing or debugging multi-agent workflows, supervisors, worker roles, handoffs, tool boundaries, memory boundaries, or agent state machines. For model choice, use model-routing."
+    },
+    {
+      "name": "ai-observability",
+      "version": "0.1.0",
+      "description": "Use when adding or reviewing traces, logs, metrics, spans, cost tracking, latency tracking, prompt/version logging, dataset snapshots, or failure triage for AI systems."
+    },
+    {
+      "name": "cost-latency",
+      "version": "0.1.0",
+      "description": "Use when an AI workflow is too slow, too expensive, or needs a cost and latency budget. Use with model-routing when changing model choices."
+    },
+    {
+      "name": "data-pipelines",
+      "version": "0.1.0",
+      "description": "Use when designing ingestion, validation, transformation, analytics, feature pipelines, dataset snapshots, or data contracts for AI systems. For tracing runtime failures, use ai-observability."
+    },
+    {
+      "name": "deployment-hardening",
+      "version": "0.1.0",
+      "description": "Use when preparing an AI workflow for production, reviewing release gates, environment config, secrets, rollback, rate limits, queues, retries, or reliability controls. For cost tuning, use cost-latency."
+    },
+    {
+      "name": "llm-evaluation",
+      "version": "0.1.0",
+      "description": "Use when the user wants to evaluate LLM output quality, compare models, build regression tests, design rubrics, or decide whether an AI workflow is safe to ship. For tracing failures, use ai-observability."
+    },
+    {
+      "name": "model-routing",
+      "version": "0.1.0",
+      "description": "Use when choosing models, designing fallback policies, routing tasks by risk, cost, latency, context length, modality, privacy, or quality. For quality gates, use llm-evaluation."
+    },
+    {
+      "name": "rag-systems",
+      "version": "0.1.0",
+      "description": "Use when building, auditing, or debugging retrieval-augmented generation systems, vector search, chunking, reranking, citations, grounding, or knowledge-base QA. For grading answers, use llm-evaluation."
+    },
+    {
+      "name": "system-context",
+      "version": "0.1.0",
+      "description": "Use when starting or updating an AI system, agent workflow, RAG app, evaluation harness, data pipeline, or automation. Use this before related skills so every decision has shared context."
+    },
+    {
+      "name": "workflow-automation",
+      "version": "0.1.0",
+      "description": "Use when converting a manual workflow into AI-assisted automation, designing human-in-the-loop processes, internal tools, agent workflows, or repeatable operating systems. For deployment controls, use deployment-hardening."
+    }
+  ]
+}

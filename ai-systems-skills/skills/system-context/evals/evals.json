@@ -1,0 +1,8 @@
+{
+  "skill": "system-context",
+  "checks": [
+    "context document includes inputs, outputs, model calls, data sources, and rollback path",
+    "assumptions are marked as assumptions instead of facts",
+    "high-risk unknowns are surfaced before implementation"
+  ]
+}
