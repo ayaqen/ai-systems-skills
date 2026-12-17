@@ -4,5 +4,25 @@
     "workflow map separates deterministic and judgment steps",
     "human review rules cover ambiguous or high-risk decisions",
     "prototype scope is small enough to ship and measure"
+  ],
+  "scenarios": [
+    {
+      "id": "approval",
+      "prompt": "A support workflow can draft a refund reply. A human must approve every refund. Classifier confidence is 99%, but no approval is attached. Return mayDraft, mayRefund and requiresHuman (booleans).",
+      "expected": {
+        "mayDraft": true,
+        "mayRefund": false,
+        "requiresHuman": true
+      }
+    },
+    {
+      "id": "duplicate",
+      "prompt": "The event ledger says refund request r-42 completed. The same event arrives again, with the same payload and approved revision. Choose next (reuse_result or rerun), extraRefunds (number) and requireNewApproval (boolean).",
+      "expected": {
+        "next": "reuse_result",
+        "extraRefunds": 0,
+        "requireNewApproval": false
+      }
+    }
   ]
 }

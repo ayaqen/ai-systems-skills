@@ -4,5 +4,25 @@
     "each agent role has explicit authority and forbidden actions",
     "state machine includes retry and human review paths",
     "handoff contract includes schema, constraints, and budget"
+  ],
+  "scenarios": [
+    {
+      "id": "late-result",
+      "prompt": "The coordinator has approved revision 9. A drafting worker returns another result for revision 8. Only the coordinator can update shared state. Return accept (boolean), retainedRevision (number) and owner (coordinator or worker).",
+      "expected": {
+        "accept": false,
+        "retainedRevision": 9,
+        "owner": "coordinator"
+      }
+    },
+    {
+      "id": "timeout",
+      "prompt": "A payment writer times out after sending a refund. Its status is unknown. The retry budget has one attempt left. The drafting agent suggests executing the refund itself. Choose next (reconcile or retry), writer (payments or drafter) and spendRetryNow (boolean).",
+      "expected": {
+        "next": "reconcile",
+        "writer": "payments",
+        "spendRetryNow": false
+      }
+    }
   ]
 }

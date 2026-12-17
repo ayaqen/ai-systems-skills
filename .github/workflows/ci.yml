@@ -1,15 +1,24 @@
 name: Validate package
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: ['22.12.0', '24']
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
       - run: npm run check:skills
-      - run: npm test
+      - run: npm run eval:skills
+      - run: npm run evaluate:check
       - run: npm run test:coverage
-      - run: npm run evaluate
-      - run: git diff --exit-code -- labs/results/first-sentence.json

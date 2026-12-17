@@ -4,5 +4,25 @@
     "every source has owner, cadence, and validation rules",
     "datasets used for evals are snapshot-stable",
     "lineage and rollback are documented"
+  ],
+  "scenarios": [
+    {
+      "id": "keys",
+      "prompt": "A 400-row candidate snapshot has 398 distinct order IDs and no nulls. One row per order is mandatory. The last good version v8 is still available. Return excessRows (number), publish (boolean) and servingVersion (v8 or v9).",
+      "expected": {
+        "excessRows": 2,
+        "publish": false,
+        "servingVersion": "v8"
+      }
+    },
+    {
+      "id": "freshness",
+      "prompt": "The source watermark is 10:00 UTC. Ingestion completed at 11:59 UTC. At 12:00 UTC on the same day the maximum source age is 60 minutes and stale data is forbidden. Return sourceAgeMinutes (number), publish and alertOwner (booleans).",
+      "expected": {
+        "sourceAgeMinutes": 120,
+        "publish": false,
+        "alertOwner": true
+      }
+    }
   ]
 }

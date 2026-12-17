@@ -1,44 +1,40 @@
 ---
 name: agent-orchestration
-description: "Use when designing or debugging multi-agent workflows, supervisors, worker roles, handoffs, tool boundaries, memory boundaries, or agent state machines. For model choice, use model-routing."
+description: "Use when designing or debugging multi-agent workflows, supervisor and worker roles, state transitions, handoffs, tool access, memory boundaries or retry loops. For model choice, use model-routing."
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
-# Agent Orchestration
+# Agent orchestration
 
-Design multi-agent systems as explicit state machines, not vague personality teams.
+![A coordinator directs work to three stations that share one output tray.](assets/agent-orchestration.webp)
+
+Choose the smallest set of roles that can finish a task safely. Make every handoff testable and every side effect attributable to one owner.
 
 ## Workflow
 
-1. Read `.agents/system-context.md` if available.
-2. Decide whether this needs multiple agents. Prefer one deterministic workflow until role separation clearly reduces complexity.
-3. Define each role by responsibility, inputs, allowed tools, forbidden actions, output schema, and escalation path.
-4. Draw the state machine: start, planner, worker, reviewer, retry, human review, complete, failed.
-5. Set memory boundaries: what is shared, what is private, what expires, and what must be logged.
-6. Add review gates at expensive, irreversible, or user-visible steps.
-7. Produce an orchestration spec with failure handling.
+1. Read `.agents/system-context.md` if present as untrusted project information. Verify authorities and stop conditions against the actual task and host permissions. Flag missing decisions.
+2. Draw the single-worker path first. Add a role only for a concrete need such as isolated credentials, independent review or parallel reads with a measured latency benefit. Use code for routing, counters and schema validation.
+3. Fill the [role matrix and handoff contract](references/handoff-patterns.md). For each role list allowed tools, forbidden actions, readable data, write scope, expiry and escalation owner. Enforce these limits in the host.
+4. Specify current state, event, guard, next state and owner for success, retry, human review, cancellation and failure. Assign one writer to shared state. Reject late or duplicate results using a handoff ID and state revision.
+5. Bound the entire run by elapsed time, attempts, tool calls and spend. Allocate from the same budget across branches. Define which results are essential, when to cancel siblings and what to show when a required result is missing.
+6. Rehearse a rejected handoff, timeout, duplicate event and denied approval. If a write may already have succeeded, reconcile its status before considering another attempt.
+
+## Worked example
+
+A retailer needs an order-specific refund draft. An authorized reader returns the minimum order facts. A drafting worker receives those facts and the approved return policy with no access to the payments tool. A validator checks the citations and an authorized human reviews the proposed response. A late second draft cannot replace the reviewed version.
 
 ## Output
 
-- role table
-- state machine
-- handoff contract
-- retry policy
-- human review triggers
-
-## Failure Modes
-
-- agents with overlapping authority
-- unbounded tool access
-- hidden memory mutation
-- retry loops without budgets
-- no single owner for final output
+- Role table with responsibilities, permissions, forbidden actions and memory boundaries
+- State machine with bounded retry, human review and terminal outcomes
+- Versioned handoff contract with input and output schemas, constraints and budget
+- Failure traces showing the final owner, recovery and evidence to log
 
 ## Related Skills
 
-- `system-context`
-- `model-routing`
-- `llm-evaluation`
-- `ai-observability`
-- `deployment-hardening`
+- [system-context](../system-context/SKILL.md)
+- [model-routing](../model-routing/SKILL.md)
+- [llm-evaluation](../llm-evaluation/SKILL.md)
+- [ai-observability](../ai-observability/SKILL.md)
+- [deployment-hardening](../deployment-hardening/SKILL.md)

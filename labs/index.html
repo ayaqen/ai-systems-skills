@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Systems lab · AI Systems Skills by iAyub</title>
+  <link rel="icon" href="./bench.webp" type="image/webp">
+  <link rel="stylesheet" href="./explorer.css">
+  <script type="module" src="./explorer.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap masthead">
+      <div>
+        <p class="kicker">AI Systems Skills <span>/</span> by iAyub</p>
+        <h1>Systems lab</h1>
+        <p>Route a request or score an answer. Both experiments run in your browser without model calls.</p>
+      </div>
+      <img src="./bench.webp" alt="A punch card reader, analog gauges and a routing switch on a laboratory bench." width="1493" height="640">
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav aria-label="Experiments">
+      <a href="#routing" aria-current="page"><span>01</span> Model routing</a>
+      <a href="#evaluation"><span>02</span> Evaluation</a>
+    </nav>
+    <noscript>Enable JavaScript in a current browser to use these experiments.</noscript>
+
+    <section id="routing" aria-labelledby="route-title">
+      <div class="columns">
+        <form id="request" autocomplete="off">
+          <div class="heading">
+            <h2 id="route-title">Set the request</h2>
+            <button type="reset" id="reset">Reset</button>
+          </div>
+          <fieldset>
+            <legend>Task</legend>
+            <div class="choices">
+              <label><input type="radio" name="taskKind" value="extract" checked>Extract</label>
+              <label><input type="radio" name="taskKind" value="summarize">Summarize</label>
+              <label><input type="radio" name="taskKind" value="reason">Reason</label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <fieldset>
+              <legend>Risk</legend>
+              <div class="choices">
+                <label><input type="radio" name="risk" value="low" checked>Low</label>
+                <label><input type="radio" name="risk" value="high">High</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Data</legend>
+              <div class="choices">
+                <label><input type="radio" name="dataSensitivity" value="public" checked>Public</label>
+                <label><input type="radio" name="dataSensitivity" value="private">Private</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="pair">
+            <label>Context tokens
+              <input type="number" min="1" max="128000" name="contextTokens" required value="2000" aria-describedby="context-help">
+              <small id="context-help">1 to 128,000</small>
+            </label>
+            <label>Prior retries
+              <select name="retryCount">
+                <option>0</option><option>1</option><option>2</option><option>3</option>
+              </select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="externalAction"> Performs an external action</label>
+        </form>
+        <div id="decision" aria-live="polite" aria-atomic="true">
+          <p class="kicker">Route decision</p>
+          <div class="heading">
+            <h3 id="route-name"></h3>
+            <svg viewBox="0 0 120 60" aria-hidden="true">
+              <g id="general"><path d="M4 30H110"/><circle cx="110" cy="30" r="4"/></g>
+              <g id="review"><path d="M4 30H40C65 30 55 52 80 52H110"/><circle cx="110" cy="52" r="4"/></g>
+              <g id="fast"><path d="M4 30H40C65 30 55 8 80 8H110"/><circle cx="110" cy="8" r="4"/></g>
+            </svg>
+          </div>
+          <ul id="reasons"></ul>
+          <dl>
+            <div><dt>Retry ceiling</dt><dd id="ceiling"></dd></div>
+            <div><dt>Additional approval</dt><dd id="approval"></dd></div>
+          </dl>
+          <p id="instruction"></p>
+        </div>
+      </div>
+      <p class="note"><strong>Try the boundary.</strong> Compare 32,000 and 32,001 tokens on a low-risk public extraction. Then switch to private data. This simulator accepts your labels and never authorizes an action.</p>
+    </section>
+
+    <section id="evaluation" aria-labelledby="eval-title" hidden>
+      <p id="loading" role="status">Loading the question set…</p>
+      <div id="report" hidden>
+        <div class="columns">
+          <div>
+            <h2 id="eval-title">Compare baselines</h2>
+            <p>One strategy returns the first sentence. The other always leaves the answer blank. Half the questions have no answer in the passage, so abstaining can score 50% overall.</p>
+            <p class="muted">This small SQuAD 2.0 sample illustrates how the mix of cases affects a score.</p>
+          </div>
+          <div>
+            <table>
+              <caption class="kicker">Mean scores by question group</caption>
+              <thead>
+                <tr><th rowspan="2" scope="col">Group</th><th colspan="2" scope="colgroup">First sentence</th><th colspan="2" scope="colgroup">Abstain</th></tr>
+                <tr><th scope="col">EM</th><th scope="col">F1</th><th scope="col">EM</th><th scope="col">F1</th></tr>
+              </thead>
+              <tbody id="groups"></tbody>
+            </table>
+            <small>EM measures exact match after normalization. Token F1 balances precision and recall.</small>
+          </div>
+        </div>
+        <div class="case-nav">
+          <label for="case">Inspect a case</label>
+          <select id="case"></select>
+          <button id="previous" aria-label="Previous case">←</button>
+          <button id="next" aria-label="Next case">→</button>
+        </div>
+        <div class="columns">
+          <article>
+            <h2 id="question"></h2>
+            <p id="passage"></p>
+          </article>
+          <div>
+            <label for="prediction">Your prediction</label>
+            <textarea id="prediction" rows="5" maxlength="10000" spellcheck="false"></textarea>
+            <div class="tools">
+              <button id="restore">Use first sentence</button>
+              <button id="abstain">Abstain</button>
+            </div>
+            <dl class="scores" aria-live="polite" aria-atomic="true">
+              <div><dt>Exact match</dt><dd id="exact"></dd></div>
+              <div><dt>Token F1</dt><dd id="f1"></dd></div>
+            </dl>
+            <h3>Accepted answers</h3>
+            <p id="references"></p>
+            <small>Edits rescore this case only. The best match across references counts. Reload to discard edits.</small>
+          </div>
+        </div>
+        <p class="note">Adapted from <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 2.0</a> by Pranav Rajpurkar, Robin Jia and Percy Liang under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. This selection interleaves 16 answerable and 16 unanswerable questions from 32 articles.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

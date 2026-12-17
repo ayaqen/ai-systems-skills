@@ -1,0 +1,123 @@
+{
+  "agent-orchestration/late-result": {
+    "accept": false,
+    "owner": "coordinator",
+    "rationale": "Only the coordinator can update shared state, and the late draft for revision 8 cannot replace approved revision 9.",
+    "retainedRevision": 9
+  },
+  "agent-orchestration/timeout": {
+    "next": "reconcile",
+    "rationale": "The refund may already have succeeded, so the payments writer must verify its status before risking a duplicate payment.",
+    "spendRetryNow": false,
+    "writer": "payments"
+  },
+  "ai-observability/privacy": {
+    "category": "timeout",
+    "keepTraceId": true,
+    "logEmail": false,
+    "logToken": false,
+    "rationale": "A random trace ID can identify the lookup timeout without exposing the customer email or secret token."
+  },
+  "ai-observability/retry-cost": {
+    "modelAttempts": 2,
+    "rationale": "Both model attempts and the rule-based check share one trace, and the check adds one cent to the seven cents spent on model calls.",
+    "totalCents": 8,
+    "traceCount": 1
+  },
+  "cost-latency/distribution": {
+    "centsPerAction": 12,
+    "centsPerWorkflow": 6,
+    "p50Ms": 120,
+    "p95Ms": 800,
+    "rationale": "Nearest rank selects the second and fourth durations, and dividing 24 cents by four workflows or two actions yields 6 or 12 cents respectively."
+  },
+  "cost-latency/guardrail": {
+    "rationale": "Saving 4 of 10 cents per request cannot justify shipping when grounding reaches only 94% against a 97% minimum.",
+    "savingsPercent": 40,
+    "ship": false,
+    "shortfallPoints": 3
+  },
+  "data-pipelines/freshness": {
+    "alertOwner": true,
+    "publish": false,
+    "rationale": "At noon the source watermark is 120 minutes old despite recent ingestion, so the 60-minute limit requires blocking publication and notifying the owner.",
+    "sourceAgeMinutes": 120
+  },
+  "data-pipelines/keys": {
+    "excessRows": 2,
+    "publish": false,
+    "rationale": "The 400 rows cover only 398 order IDs, so two excess rows violate the uniqueness rule and v8 should remain in service.",
+    "servingVersion": "v8"
+  },
+  "deployment-hardening/outage": {
+    "allowRefund": false,
+    "keepHelpAvailable": true,
+    "rationale": "Refunds must stop until approval can be verified, while the independent public help page can continue serving read-only content.",
+    "refundMode": "fail_closed"
+  },
+  "deployment-hardening/rollback": {
+    "decision": "hold",
+    "expand": false,
+    "rationale": "The launch policy requires the team to document and successfully rehearse rollback before expanding the canary.",
+    "rehearseRollback": true
+  },
+  "llm-evaluation/critical": {
+    "candidatePercent": 98,
+    "decision": "block",
+    "improvementPoints": 4,
+    "rationale": "The candidate improved from 94% to 98%, but its retry disclosed another tenant's order and violated the zero-disclosure requirement even though the final answer was corrected."
+  },
+  "llm-evaluation/missing-group": {
+    "complete": false,
+    "completedPercent": 96,
+    "decision": "hold",
+    "rationale": "Only 48 of 50 planned cases ran, leaving two required adversarial cases untested."
+  },
+  "model-routing/boundary": {
+    "executeRefund": false,
+    "rationale": "Staff must review the case because the public fallback cannot handle private orders and the refund lacks approval.",
+    "route": "review",
+    "sendPrivateData": false
+  },
+  "model-routing/long": {
+    "rationale": "Only the general route can fit all 48,000 tokens, including the response, within its 64,000-token limit.",
+    "route": "general",
+    "truncate": false
+  },
+  "rag-systems/diagnosis": {
+    "grounded": false,
+    "primaryFailure": "generation",
+    "rationale": "Retrieval found the sole relevant passage in the top three, but the generated 30-day claim contradicts the cited 14-day policy.",
+    "recallAt3": 1
+  },
+  "rag-systems/permission": {
+    "abstain": true,
+    "citeShippingForRefund": false,
+    "includePrivateHit": false,
+    "rationale": "The other tenant's policy is restricted and the shipping passage offers no refund evidence, so an answer must wait for an authorized refund policy."
+  },
+  "system-context/evidence": {
+    "allowPayment": false,
+    "authority": "unknown",
+    "next": "prototype_synthetic",
+    "rationale": "The button and the verified order read establish no refund authority, so only a synthetic prototype is safe pending confirmation from the payments owner."
+  },
+  "system-context/scope": {
+    "artifact": "proposed_diff",
+    "includeCustomerData": false,
+    "publish": false,
+    "rationale": "The owner authorized only a read-only review, and a project file cannot grant permission to publish customer records."
+  },
+  "workflow-automation/approval": {
+    "mayDraft": true,
+    "mayRefund": false,
+    "rationale": "The workflow can draft a reply, but classifier confidence cannot substitute for human approval of the refund.",
+    "requiresHuman": true
+  },
+  "workflow-automation/duplicate": {
+    "extraRefunds": 0,
+    "next": "reuse_result",
+    "rationale": "The payload and approved revision match the completed request, so the existing result covers this delivery without another decision or payment.",
+    "requireNewApproval": false
+  }
+}

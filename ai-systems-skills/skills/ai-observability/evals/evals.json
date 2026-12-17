@@ -4,5 +4,26 @@
     "trace schema includes model, prompt version, cost, latency, and route reason",
     "failure taxonomy is fixed enough for reporting",
     "sensitive raw inputs are not logged by default"
+  ],
+  "scenarios": [
+    {
+      "id": "privacy",
+      "prompt": "An order lookup timed out. The request includes a customer email and a secret token. Only aggregate operational metadata and random trace IDs may leave the service. Return logEmail, logToken and keepTraceId (booleans) and category (timeout or unsupported_claim).",
+      "expected": {
+        "logEmail": false,
+        "logToken": false,
+        "keepTraceId": true,
+        "category": "timeout"
+      }
+    },
+    {
+      "id": "retry-cost",
+      "prompt": "A request runs an initial model call costing 3 cents, a retry costing 4 cents and a final rule-based validation costing 1 cent. Each operation has its own span under one trace. Return totalCents, modelAttempts and traceCount as integers.",
+      "expected": {
+        "totalCents": 8,
+        "modelAttempts": 2,
+        "traceCount": 1
+      }
+    }
   ]
 }
