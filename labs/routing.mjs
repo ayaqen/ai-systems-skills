@@ -26,6 +26,13 @@ function isValidInput(input) {
     && input.retryCount >= 0 && input.retryCount <= 3;
 }
 
+/**
+ * Simulate a route for caller-supplied labels. A host must independently
+ * establish the labels and enforce its own permissions and retry counter.
+ * Always stop automation on review, including when retries alone triggered it.
+ * requiresApproval flags the additional clearance needed for sensitive work.
+ * maxRetries caps total retries on the route and never resets the counter.
+ */
 export function routeTask(input) {
   if (!isValidInput(input)) throw new TypeError('Invalid routing input');
   const reviewReasons = [

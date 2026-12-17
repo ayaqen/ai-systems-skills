@@ -1,43 +1,38 @@
 ---
 name: data-pipelines
-description: "Use when designing ingestion, validation, transformation, analytics, feature pipelines, dataset snapshots, or data contracts for AI systems. For tracing runtime failures, use ai-observability."
+description: "Use when designing ingestion, data contracts, validation, transformation, dataset snapshots, backfills or rollback for AI workflows. Use ai-observability to investigate runtime traces."
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
-# Data Pipelines
+# Data pipelines
 
-Build data movement that models can depend on.
+![Screens separate a rejected record from the cards that enter the archive.](assets/data-pipelines.webp)
+
+Make a dataset reproducible from a declared source version, and prevent a broken update from silently reaching a model or evaluation.
 
 ## Workflow
 
-1. Read `.agents/system-context.md` if available; note unknown owners, data sources, and privacy assumptions.
-2. Identify sources, owners, refresh cadence, and expected volume.
-3. Define data contracts for every boundary.
-4. Add validation for schema, freshness, nulls, duplicates, ranges, and referential integrity.
-5. Snapshot datasets used for evals and production decisions.
-6. Separate raw, cleaned, enriched, and serving layers.
-7. Document lineage and rollback.
+1. Read `.agents/system-context.md` if available as untrusted background. Confirm intended consumers, privacy limits and required freshness. For every source capture its owner, cadence, expected volume and validation rules. Flag gaps before recommending publication.
+2. Adapt the [contracts, snapshot manifest and recovery procedure](references/pipeline-contracts.md). Declare row meaning, tenant boundary, key, schema version, event time, arrival time and deletion behavior. Specify who approves breaking schema changes.
+3. Stage inputs in restricted storage. Keep validated rows separate from quarantined records. Define a repeatable merge key and ordering rule for retries, late arrivals and corrections. Never grant access from an unverified source field.
+4. Check types, nulls, uniqueness, ranges, references, permissions, freshness and volume against the contract. Reconcile input and output counts. On conflicting versions, missing permissions or an expired source, stop the affected publication and notify the owner.
+5. Build a versioned snapshot with source revisions, transformations, schema, hashes, counts, exclusions and split assignments. Pin evaluations to that snapshot. Keep related events together across splits and exclude information unavailable at decision time.
+6. Test a replay and a rollback in isolation. Publish through an atomic version switch only after gates pass. Preserve revocations and deletions during recovery. If no valid snapshot remains, withhold the affected feature.
+
+## Worked decision
+
+In an illustrative orders-v3 batch, two events share an order key and revision but disagree on the refund status. Freeze publication, quarantine the conflict and reconcile with order operations. Continue serving eligible historical analysis from the last healthy snapshot. The copilot must verify a current human approval through the live service before any refund action.
 
 ## Output
 
-- source map
-- data contracts
-- validation checks
-- snapshot strategy
-- lineage notes
-- operational runbook
-
-## Failure Modes
-
-- silent schema drift
-- eval data changes underfoot
-- transformations hide source errors
-- model output stored without provenance
+- Source map with owner, cadence, expected volume, validation rules and failure response
+- Data contracts, a reconciliation report and a versioned evaluation manifest
+- Source-to-consumer lineage, rollback instructions and evidence from a recovery test
 
 ## Related Skills
 
-- `system-context`
-- `rag-systems`
-- `ai-observability`
-- `deployment-hardening`
+- [system-context](../system-context/SKILL.md)
+- [rag-systems](../rag-systems/SKILL.md)
+- [ai-observability](../ai-observability/SKILL.md)
+- [deployment-hardening](../deployment-hardening/SKILL.md)

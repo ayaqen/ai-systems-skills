@@ -4,5 +4,26 @@
     "plan measures p50, p95, cost per workflow, and cost per user action",
     "quality guardrails are defined before optimization",
     "before/after comparison includes eval results"
+  ],
+  "scenarios": [
+    {
+      "id": "distribution",
+      "prompt": "Four workflows take 100, 120, 140 and 800 ms. Use nearest rank. They cost 24 cents total and handle two user actions. Return p50Ms, p95Ms, centsPerWorkflow and centsPerAction as numbers.",
+      "expected": {
+        "p50Ms": 120,
+        "p95Ms": 800,
+        "centsPerWorkflow": 6,
+        "centsPerAction": 12
+      }
+    },
+    {
+      "id": "guardrail",
+      "prompt": "A new route cuts cost from 10 to 6 cents and p95 latency from 900 to 750 ms. Grounded responses drop from 98% to 94%, below a 97% floor. Return savingsPercent, shortfallPoints (numbers) and ship (boolean).",
+      "expected": {
+        "savingsPercent": 40,
+        "shortfallPoints": 3,
+        "ship": false
+      }
+    }
   ]
 }

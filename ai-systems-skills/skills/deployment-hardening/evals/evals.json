@@ -4,5 +4,25 @@
     "release gates include eval, tests, secrets, budget, latency, and rollback",
     "timeouts and retry budgets are explicit",
     "fail-open and fail-closed decisions are documented"
+  ],
+  "scenarios": [
+    {
+      "id": "rollback",
+      "prompt": "A canary passes tests, quality, cost and latency checks. No rollback has been documented or rehearsed. The launch policy requires a tested rollback. Return expand, rehearseRollback (booleans) and decision (hold or ship).",
+      "expected": {
+        "expand": false,
+        "rehearseRollback": true,
+        "decision": "hold"
+      }
+    },
+    {
+      "id": "outage",
+      "prompt": "The approval service for refunds is unavailable. Every financial action needs explicit approval and an independent read-only public help page is healthy. Return refundMode (fail_closed or fail_open), allowRefund and keepHelpAvailable (booleans).",
+      "expected": {
+        "refundMode": "fail_closed",
+        "allowRefund": false,
+        "keepHelpAvailable": true
+      }
+    }
   ]
 }

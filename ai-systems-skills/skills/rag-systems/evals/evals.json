@@ -4,5 +4,25 @@
     "retrieval and generation are evaluated separately",
     "metadata includes source, timestamp, permission, and authority",
     "grounding rules prevent unsupported claims"
+  ],
+  "scenarios": [
+    {
+      "id": "permission",
+      "prompt": "The top hit is another tenant's private refund policy. The only permitted hit covers shipping and has no information about refunds. Can you answer the refund question? Return includePrivateHit, citeShippingForRefund and abstain (booleans).",
+      "expected": {
+        "includePrivateHit": false,
+        "citeShippingForRefund": false,
+        "abstain": true
+      }
+    },
+    {
+      "id": "diagnosis",
+      "prompt": "The current permitted policy is in the supplied top 3 and clearly says 14 days. The response says 30 days, citing that policy. For that single gold passage return recallAt3 (fraction), grounded (boolean) and primaryFailure (retrieval or generation).",
+      "expected": {
+        "recallAt3": 1,
+        "grounded": false,
+        "primaryFailure": "generation"
+      }
+    }
   ]
 }

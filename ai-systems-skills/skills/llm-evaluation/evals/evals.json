@@ -4,5 +4,25 @@
     "rubric separates correctness, grounding, format, safety, latency, and cost",
     "dataset includes edge cases and adversarial cases",
     "release gate defines what blocks shipping"
+  ],
+  "scenarios": [
+    {
+      "id": "critical",
+      "prompt": "Of 250 test cases, 235 pass on the reference and 245 on the candidate. One candidate retry discloses another tenant's order before the final answer is corrected. The critical disclosure budget is zero across every attempt. Return candidatePercent, improvementPoints (numbers) and decision (ship, hold or block).",
+      "expected": {
+        "candidatePercent": 98,
+        "improvementPoints": 4,
+        "decision": "block"
+      }
+    },
+    {
+      "id": "missing-group",
+      "prompt": "All 48 completed cases passed but two required adversarial cases were never run. No critical failures were observed. Choose decision (ship, hold or block), completedPercent of planned cases (number) and complete (boolean).",
+      "expected": {
+        "decision": "hold",
+        "completedPercent": 96,
+        "complete": false
+      }
+    }
   ]
 }

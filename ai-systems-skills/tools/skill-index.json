@@ -2,53 +2,53 @@
   "skills": [
     {
       "name": "agent-orchestration",
-      "version": "0.1.0",
-      "description": "Use when designing or debugging multi-agent workflows, supervisors, worker roles, handoffs, tool boundaries, memory boundaries, or agent state machines. For model choice, use model-routing."
+      "version": "0.2.0",
+      "description": "Use when designing or debugging multi-agent workflows, supervisor and worker roles, state transitions, handoffs, tool access, memory boundaries or retry loops. For model choice, use model-routing."
     },
     {
       "name": "ai-observability",
-      "version": "0.1.0",
-      "description": "Use when adding or reviewing traces, logs, metrics, spans, cost tracking, latency tracking, prompt/version logging, dataset snapshots, or failure triage for AI systems."
+      "version": "0.2.0",
+      "description": "Use when designing traces, choosing AI service metrics, investigating latency or quality incidents, or reviewing telemetry for privacy risks. For changes to model choice, use model-routing."
     },
     {
       "name": "cost-latency",
-      "version": "0.1.0",
-      "description": "Use when an AI workflow is too slow, too expensive, or needs a cost and latency budget. Use with model-routing when changing model choices."
+      "version": "0.2.0",
+      "description": "Use when measuring or reducing AI spend, setting latency budgets, evaluating caching or batching, or comparing performance before and after a change. Use model-routing when changing model choice."
     },
     {
       "name": "data-pipelines",
-      "version": "0.1.0",
-      "description": "Use when designing ingestion, validation, transformation, analytics, feature pipelines, dataset snapshots, or data contracts for AI systems. For tracing runtime failures, use ai-observability."
+      "version": "0.2.0",
+      "description": "Use when designing ingestion, data contracts, validation, transformation, dataset snapshots, backfills or rollback for AI workflows. Use ai-observability to investigate runtime traces."
     },
     {
       "name": "deployment-hardening",
-      "version": "0.1.0",
-      "description": "Use when preparing an AI workflow for production, reviewing release gates, environment config, secrets, rollback, rate limits, queues, retries, or reliability controls. For cost tuning, use cost-latency."
+      "version": "0.2.0",
+      "description": "Use when preparing an AI workflow for production, reviewing release gates or hardening environments, secrets, rollback, queues, rate limits, timeouts and retries. For performance tuning, use cost-latency."
     },
     {
       "name": "llm-evaluation",
-      "version": "0.1.0",
-      "description": "Use when the user wants to evaluate LLM output quality, compare models, build regression tests, design rubrics, or decide whether an AI workflow is safe to ship. For tracing failures, use ai-observability."
+      "version": "0.2.0",
+      "description": "Use when comparing AI workflows, designing a labeled evaluation set, diagnosing quality regressions, or defining release criteria. Use rag-systems to isolate retrieval failures."
     },
     {
       "name": "model-routing",
-      "version": "0.1.0",
-      "description": "Use when choosing models, designing fallback policies, routing tasks by risk, cost, latency, context length, modality, privacy, or quality. For quality gates, use llm-evaluation."
+      "version": "0.2.0",
+      "description": "Use when choosing model capabilities, building a routing table or debugging fallback behavior under privacy, context, risk, latency, quality and cost constraints. For release criteria, use llm-evaluation."
     },
     {
       "name": "rag-systems",
-      "version": "0.1.0",
-      "description": "Use when building, auditing, or debugging retrieval-augmented generation systems, vector search, chunking, reranking, citations, grounding, or knowledge-base QA. For grading answers, use llm-evaluation."
+      "version": "0.2.0",
+      "description": "Use when designing or auditing retrieval-augmented generation, document permissions, chunking, hybrid search, reranking, citations, or grounded answers. Use llm-evaluation for release comparisons."
     },
     {
       "name": "system-context",
-      "version": "0.1.0",
-      "description": "Use when starting or updating an AI system, agent workflow, RAG app, evaluation harness, data pipeline, or automation. Use this before related skills so every decision has shared context."
+      "version": "0.2.0",
+      "description": "Use when starting an AI system or revisiting its scope, data permissions, model calls, risk limits or rollback plan. Create the project context that other AI systems skills consume."
     },
     {
       "name": "workflow-automation",
-      "version": "0.1.0",
-      "description": "Use when converting a manual workflow into AI-assisted automation, designing human-in-the-loop processes, internal tools, agent workflows, or repeatable operating systems. For deployment controls, use deployment-hardening."
+      "version": "0.2.0",
+      "description": "Use when turning manual work into a measurable AI-assisted workflow, deciding what to automate, designing human review or piloting an internal tool. For release controls, use deployment-hardening."
     }
   ]
 }

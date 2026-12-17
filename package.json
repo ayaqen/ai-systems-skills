@@ -1,6 +1,6 @@
 {
   "name": "iayub-ai-systems-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "description": "Coding-agent skills and reproducible evaluation and routing experiments.",
@@ -8,9 +8,15 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "test": "node --test tests/*.test.cjs",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"labs/evaluation.mjs\" --test-coverage-include=\"labs/routing.mjs\" --test-coverage-include=\"worker/model-router.mjs\" --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 tests/labs.test.cjs",
+    "check": "npm run check:skills && npm run eval:skills && npm run evaluate:check && npm test",
+    "check:skills": "npm --prefix ai-systems-skills test",
+    "eval:skills": "node evals/run.mjs",
     "evaluate": "node labs/evaluate-cli.mjs",
-    "check:skills": "npm --prefix ai-systems-skills test"
+    "evaluate:check": "node labs/evaluate-cli.mjs --check",
+    "route": "node labs/route-cli.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"labs/*.mjs\" --test-coverage-include=\"worker/*.mjs\" --test-coverage-include=\"evals/*.mjs\" --test-coverage-include=\"ai-systems-skills/tools/*.mjs\" --test-coverage-include=\"lib/*.mjs\" --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 tests/*.test.cjs",
+    "lab": "node labs/serve.mjs",
+    "build:lab": "node labs/build.mjs"
   }
 }

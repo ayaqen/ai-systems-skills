@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baseline": {
     "name": "First-sentence extraction baseline",
-    "description": "Deterministically returns the first punctuation-terminated sentence of each context, or the full trimmed context when no sentence terminator exists. This does not call or measure a language model."
+    "description": "Returns the first trimmed sentence identified by the English Intl.Segmenter. No language model is called or measured."
   },
   "dataset": {
     "name": "SQuAD 2.0 deterministic 32-item evaluation sample",
@@ -15,16 +15,35 @@
   "aggregate": {
     "count": 32,
     "exactMatch": 0,
-    "f1": 0.12395320498216202,
+    "f1": 0.1230517626744697,
     "answerable": {
       "count": 16,
       "exactMatch": 0,
-      "f1": 0.24790640996432403
+      "f1": 0.2461035253489394
     },
     "unanswerable": {
       "count": 16,
       "exactMatch": 0,
       "f1": 0
+    }
+  },
+  "control": {
+    "name": "Always abstain",
+    "description": "Returns an empty answer for every question to expose the effect of the unanswerable share.",
+    "aggregate": {
+      "count": 32,
+      "exactMatch": 0.5,
+      "f1": 0.5,
+      "answerable": {
+        "count": 16,
+        "exactMatch": 0,
+        "f1": 0
+      },
+      "unanswerable": {
+        "count": 16,
+        "exactMatch": 1,
+        "f1": 1
+      }
     }
   },
   "cases": [
@@ -112,7 +131,7 @@
       "id": "5a6787d4f038b7001ab0c27a",
       "question": "What is another name for a public school?",
       "isImpossible": true,
-      "prediction": "Private schools, also known as independent schools, non-governmental, or nonstate schools, are not administered by local, state or national governments; thus, they retain the right to select their students and are funded in whole or in part by charging their students tuition, rather than relying on mandatory taxation through public (government) funding; at some private schools students may be able to get a scholarship, which makes the cost cheaper, depending on a talent the student may have (e.g.",
+      "prediction": "Private schools, also known as independent schools, non-governmental, or nonstate schools, are not administered by local, state or national governments; thus, they retain the right to select their students and are funded in whole or in part by charging their students tuition, rather than relying on mandatory taxation through public (government) funding; at some private schools students may be able to get a scholarship, which makes the cost cheaper, depending on a talent the student may have (e.g. sport scholarship, art scholarship, academic scholarship), financial need, or tax credit scholarships that might be available.",
       "acceptedAnswers": [],
       "exactMatch": 0,
       "f1": 0
@@ -156,7 +175,7 @@
       "id": "5a1c539bb4fb5d00187145fa",
       "question": "Which Florida city has a smallest population?",
       "isImpossible": true,
-      "prediction": "Jacksonville is the largest city by population in the U.S.",
+      "prediction": "Jacksonville is the largest city by population in the U.S. state of Florida, and the largest city by area in the contiguous United States.",
       "acceptedAnswers": [],
       "exactMatch": 0,
       "f1": 0
@@ -303,14 +322,14 @@
       "id": "5725ce4d38643c19005acd4d",
       "question": "Which city is the fifth-largest city in California?",
       "isImpossible": false,
-      "prediction": "Fresno (/ˈfrɛznoʊ/ FREZ-noh), the county seat of Fresno County, is a city in the U.S.",
+      "prediction": "Fresno (/ˈfrɛznoʊ/ FREZ-noh), the county seat of Fresno County, is a city in the U.S. state of California.",
       "acceptedAnswers": [
         "Fresno",
         "Fresno",
         "Fresno"
       ],
       "exactMatch": 0,
-      "f1": 0.15384615384615385
+      "f1": 0.125
     },
     {
       "id": "5ad25e17d7d075001a428f12",
@@ -360,7 +379,7 @@
       "id": "5acfe40a77cf76001a686390",
       "question": "What is a non-Islamic revival movement?",
       "isImpossible": true,
-      "prediction": "Islamism, also known as Political Islam (Arabic: إسلام سياسي‎ islām siyāsī), is an Islamic revival movement often characterized by moral conservatism, literalism, and the attempt \"to implement Islamic values in all spheres of life.\" Islamism favors the reordering of government and society in accordance with the Shari'a.",
+      "prediction": "Islamism, also known as Political Islam (Arabic: إسلام سياسي‎ islām siyāsī), is an Islamic revival movement often characterized by moral conservatism, literalism, and the attempt \"to implement Islamic values in all spheres of life.\"",
       "acceptedAnswers": [],
       "exactMatch": 0,
       "f1": 0
