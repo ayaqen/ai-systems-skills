@@ -16,6 +16,8 @@ npm run lab
 
 Open [127.0.0.1:4173](http://127.0.0.1:4173). Try changing a public summary from 32,000 to 32,001 tokens. Then mark the data private and see which rule wins. In the evaluation tab, compare a first-sentence answer with an empty answer on the same question.
 
+For a portable copy, run `npm run build:lab` and open `dist/Systems-lab.html` in a modern browser. The single file includes the illustration, both experiments and the question set. It works offline without a running server.
+
 [![A lab bench with an answer comparator on the left and a routing switch on the right](labs/bench.webp)](labs/README.md)
 
 ## Install the skills
@@ -27,7 +29,7 @@ claude plugin marketplace add ayaqen/ai-systems-skills
 claude plugin install ai-systems-skills@iayub
 ```
 
-To use a particular checkout, run `claude plugin marketplace add .` from its root instead of adding the remote marketplace. For agents that discover project skills, copy the desired directories under [ai-systems-skills/skills](ai-systems-skills/skills/) into your project's `.agents/skills/`. Keep each directory's references and assets together. Discovery and tool permissions depend on the host.
+To use a particular checkout, run `claude plugin marketplace add .` from its root instead of adding the remote marketplace. For agents that discover project skills, copy all ten directories under [ai-systems-skills/skills](ai-systems-skills/skills/) into your project's `.agents/skills/` to preserve cross-links. You can install individual skills with their own references and assets, but links to omitted skills will be unavailable. Discovery and tool permissions depend on the host.
 
 Try this with your agent.
 

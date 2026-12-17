@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseJson } from '../lib/parse-json.mjs';
 
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' && value.trim().length > 0;
@@ -10,7 +11,7 @@ export function loadCases(directory = join(import.meta.dirname, '../ai-systems-s
   if (!skills.length) throw new Error('No skills found');
   return skills.flatMap(skill => {
     const file = join(directory, skill, 'evals/evals.json');
-    const { scenarios, skill: name } = JSON.parse(readFileSync(file, 'utf8'));
+    const { scenarios, skill: name } = parseJson(readFileSync(file, 'utf8'));
     if (name !== skill || !Array.isArray(scenarios) || scenarios.length < 2) {
       throw new Error(`${skill} needs at least two scenarios in ${file}`);
     }

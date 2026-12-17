@@ -1,4 +1,5 @@
 import { routeTask } from './routing.mjs';
+import { parseJson } from '../lib/parse-json.mjs';
 
 function tour() {
   const base = {
@@ -30,12 +31,7 @@ if (args.length === 0) {
 } else {
   try {
     if (args.length !== 1) throw new TypeError();
-    const input = JSON.parse(args[0]);
-    const decision = routeTask(input);
-    // JSON.parse keeps the last duplicate. Count names in this flat schema
-    // so conflicting labels cannot silently replace each other.
-    const names = args[0].match(/"(?:[^"\\]|\\.)*"\s*:/g);
-    if (names.length !== Object.keys(input).length) throw new TypeError();
+    const decision = routeTask(parseJson(args[0]));
     console.log(JSON.stringify(decision, null, 2));
   } catch {
     console.error('Expected one JSON object with taskKind, risk, dataSensitivity, externalAction, contextTokens and retryCount.');

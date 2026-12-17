@@ -4,6 +4,10 @@
 
 Run `npm run lab` at the repository root with Node.js 22.12 or later. The [browser lab](http://127.0.0.1:4173/) binds to the loopback interface. Set `PORT` to change the port. It serves only the lab files and the sample. Predictions stay in memory in the tab and disappear on reload. Stop the server with Ctrl+C.
 
+### Take the lab offline
+
+Run `npm run build:lab` from the repository root. Open `dist/Systems-lab.html` on any computer with a current browser. The command rebuilds the file from the same modules and data as the local server. Keep the attribution at the bottom of the evaluation tab when sharing it.
+
 ## 01 · Model routing
 
 The [policy](routing.mjs) uses six fields. It returns the profile, reasons, retry ceiling and whether sensitive work needs additional approval. Try `npm run route` for a tour, or pass one JSON object to get one JSON decision.

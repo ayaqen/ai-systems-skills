@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { parseJson } from '../lib/parse-json.mjs';
 import { evaluateSample } from './evaluation.mjs';
 
 async function main(args) {
@@ -12,7 +13,7 @@ async function main(args) {
   const custom = paths.length === 2;
   const input = custom ? resolve(paths[0]) : resolve(import.meta.dirname, 'data/squad-sample.json');
   const outputPath = custom ? resolve(paths[1]) : resolve(import.meta.dirname, 'results/first-sentence.json');
-  const sample = JSON.parse(await readFile(input, 'utf8'));
+  const sample = parseJson(await readFile(input, 'utf8'));
   const result = evaluateSample(sample);
   const serialized = `${JSON.stringify(result, null, 2)}\n`;
 

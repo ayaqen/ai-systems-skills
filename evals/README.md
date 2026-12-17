@@ -22,7 +22,7 @@ The response is an object keyed by the exact case IDs. Each answer contains the 
 }
 ```
 
-The [grader](grade.mjs) compares field names, values and types exactly. A missing answer, incorrect field, empty explanation, extra field or unknown case returns a nonzero exit code. The report identifies affected cases and fields without printing the submitted answers. The grader only checks that the explanation is present.
+The [grader](grade.mjs) compares field names, values and types exactly. A missing answer, duplicate key, incorrect field, empty explanation, extra field or unknown case returns a nonzero exit code. The report identifies affected cases and fields without printing the submitted answers. The grader only checks that the explanation is present.
 
 ## Understand the saved run
 

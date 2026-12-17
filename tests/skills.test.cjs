@@ -62,6 +62,30 @@ test('invalid or duplicate scenarios cannot silently reduce the set', async t =>
   }
 });
 
+test('grader refuses conflicting case IDs and escaped duplicate fields without echoing data', t => {
+  const dir = sandbox(t);
+  const source = JSON.stringify(sample);
+  const file = join(dir, 'answers.json');
+  for (const duplicate of [
+    source.replace('{', '{"system-context/evidence":{"secret":"private-answer"},'),
+    source.replace('"allowPayment":false', '"allow\\u0050ayment" :true,"allowPayment":false'),
+  ]) {
+    assert.notEqual(duplicate, source);
+    writeFileSync(file, duplicate);
+    const result = spawnSync(process.execPath, [join(__dirname, '../evals/run.mjs'), file], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Duplicate JSON field/);
+    assert.doesNotMatch(result.stderr, /private-answer|allowPayment/);
+    assert.equal(result.stdout, '');
+  }
+});
+
+test('JSON fields are scoped per object and punctuation inside quoted strings is ordinary text', async () => {
+  const { parseJson } = await import('../lib/parse-json.mjs');
+  const data = [{ key: 'A } "key":1, "key":2 {' }, { key: { key: 'a\\b' } }];
+  assert.deepEqual(parseJson(JSON.stringify(data)), data);
+});
+
 test('CLI exports prompts without solutions and grades independent files without leaking their text', t => {
   const dir = sandbox(t);
   const run = (...args) => spawnSync(process.execPath, [join(__dirname, '../evals/run.mjs'), ...args],
